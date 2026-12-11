@@ -1,0 +1,14 @@
+services:
+  sigil-engine:
+    build: .
+    image: black-october/sigil-engine:1.0.0
+    ports:
+      - "8091:8091"
+    environment:
+      # Local test value. Adwa overrides FLAG at runtime; no real flag is baked
+      # into the image or the artifact.
+      - FLAG=AdwaCTF{local_test_flag_sigil_engine}
+    networks: [chall]
+networks:
+  chall:
+    driver: bridge
